@@ -64,7 +64,7 @@ else {
   const drag = e => { const r = plot.getBoundingClientRect(); seek(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (c.n - 1))); };
   plot.addEventListener("pointerdown", e => { if (!data) return; plot.setPointerCapture(e.pointerId); held = true; label(); run(); drag(e); plot.onpointermove = drag; }); for (const n of ["pointerup", "pointercancel"]) plot.addEventListener(n, () => { plot.onpointermove = null; });
   plot.addEventListener("keydown", e => { const d = { ArrowLeft: -3, ArrowRight: 3 }[e.key]; if (d && data) { held = true; label(); run(); seek(Math.min(c.n - 1, Math.max(0, last + d))); e.preventDefault(); } });
-  $("#viewerLink").append(C.viewer ? el("a", { href: C.viewer }, el("b", {}, "Longer recordings"), el("span", {}, "Six test videos of one minute with the measured pressure and the predictions of three models, on Hugging Face")) : el("div", {}, el("b", {}, "Longer recordings", el("i", { class: "soon" }, "Coming soon")), el("span", {}, "Six test videos of one minute with the measured pressure and the predictions of three models, on Hugging Face")));
+  $("#viewerLink").append(C.viewer ? el("a", { href: C.viewer }, el("b", {}, "Four gloves side by side"), el("span", {}, "Six videos of one minute: the glove sensors next to Pose only, HOPE and TouchAnything, on Hugging Face")) : el("div", {}, el("b", {}, "Longer recordings", el("i", { class: "soon" }, "Coming soon")), el("span", {}, "Six test videos of one minute with the measured pressure and the predictions of three models, on Hugging Face")));
 }
 
 /* hero */

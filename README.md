@@ -8,7 +8,7 @@ Zhuoyu Wu · Wenhui Ou · Yixing Zhang · Dongjun Wu · Xuhong Qiu · Jiachi Zha
 
 Recent models predict the pressure on a hand from egocentric video. A hand that is closed around a cup usually presses, so a model can score well by reading the pose alone. TouchOrPose compares frames in which the **estimated pose is almost the same but the measured force differs**, and asks which frame carries more force.
 
-**[Project page](https://reaganwu.github.io/TouchOrPose/)** · **arXiv preprint** (coming soon)
+**[Project page](https://reaganwu.github.io/TouchOrPose/)** · **[Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo)** · **arXiv preprint** (coming soon)
 
 The project page is interactive: watch test videos next to the measured pressure of both gloves in 3D, play against the models, and hide parts of the image.
 
@@ -54,11 +54,11 @@ This is a first, partial release. The rest follows.
 | [Interactive website](docs) (local preview: `python -m http.server -d docs`) | available |
 | [Audit package](touchorpose) with an [example](examples/quickstart.py) and [tests](tests) | available |
 | [Main results](results/main_results.json) with intervals | available |
-| Online viewer with six one-minute recordings and the predictions of three models | coming soon |
+| [Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo): six one-minute recordings, the measured pressure and the predictions of three models | available |
 | Training, masking and scoring code for all models | coming soon |
 | List of matched pairs | coming soon |
 | Protocol with deviations and failed predictions, all result files | coming soon |
-| Stored predictions | coming soon |
+| Stored predictions for the full test set | coming soon |
 
 We do not redistribute datasets or third-party weights. They must come from their owners.
 
