@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchOrPose: do vision-to-touch models see force, or only hand pose?</title>
+<meta name="description" content="An interactive audit of models that predict hand pressure from video. Same hand pose, different force: can the model tell?">
+<meta name="theme-color" content="#0f1216">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230f1216'/><rect x='3' y='9' width='3' height='4' fill='%238a2f78'/><rect x='7' y='3' width='3' height='10' fill='%23f98e3c'/><rect x='11' y='6' width='3' height='7' fill='%23dd4452'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">TouchOrPose</a>
+  <nav><a href="#play">Play</a><a href="#pose">Pose</a><a href="#twist">Motion capture</a><a href="#hide">Hide pixels</a><a href="#use">Use it</a><a class="repo" data-link="arxiv" href="#use">arXiv</a><a class="repo" data-link="repo" href="#use">GitHub</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <canvas id="hero3d" tabindex="0" role="img" aria-label="Pressure on 217 glove cells drawn as bars. Drag or use the arrow keys to turn it."></canvas>
+  <div class="hero-text">
+    <h1>Same hand pose.<br>Different force.</h1>
+    <p>Models now predict how hard a hand presses from video alone. TouchOrPose checks whether they see the force, or only guess it from the shape of the hand.</p>
+    <p class="authors" id="authors" hidden></p>
+    <div class="cta"><a class="btn main" href="#play">Can you tell? Play</a><a class="btn" data-link="arxiv" href="#use"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" d="M9.5 1.5h-6v13h9v-10zM9.5 1.5v3h3M5.8 8h4.4M5.8 11h4.4"/></svg>arXiv preprint</a><a class="btn" data-link="repo" href="#use"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+  </div>
+  <div class="hero-ctl">
+    <div class="frames" id="heroFrames"></div>
+    <div class="seg" id="heroSource" role="group" aria-label="Whose pressure to show"></div>
+    <p class="note" id="heroNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="play">
+  <div class="head"><h2>Which hand presses harder?</h2>
+  <p>In each round, the estimated hand pose is almost the same in both frames, but the glove measured very different pressure. Pick the frame with more force. Three models answer the same question.</p></div>
+  <div class="score" id="score"></div>
+  <div class="game">
+    <div class="photos" id="photos"></div>
+    <div class="under"><p id="ask" aria-live="polite"></p><label class="switch" id="outlineSwitch"><input type="checkbox" id="outline"><span></span>Hide the photo, keep only the hand</label></div>
+    <div class="reveal" id="reveal" hidden>
+      <div class="stage"><canvas id="game3d" tabindex="0" role="img" aria-label="Pressure in frame A and frame B drawn as bars"></canvas><div class="tot" id="tot"></div></div>
+      <div class="answers"><div class="seg col" id="gameSource" role="group" aria-label="Whose pressure to show"></div><button class="btn main" id="next">Next round</button></div>
+    </div>
+    <div class="end" id="end" hidden></div>
+  </div>
+  <p class="fine">The 13 pairs were picked by hand from the test set to show successes and failures, so a score here is not a benchmark result. Accuracy on all pairs is in the next section.</p>
+</section>
+
+<section id="pose">
+  <div class="head"><h2>Take the pose clue away</h2>
+  <p>When two hands look different, the pose alone gives the answer away. Drag to the left to compare only frames whose poses match, and see what is left of each model.</p></div>
+  <div class="two">
+    <div class="chart"><svg id="dose" role="img" aria-label="Accuracy against pose difference for four models"></svg>
+      <input id="doseSlider" type="range" min="0" max="6" step="1" value="6" aria-label="Pose difference"></div>
+    <div class="read" id="doseRead" aria-live="polite"></div>
+  </div>
+  <details><summary>Show the numbers</summary><div class="scroll" id="doseTable"></div></details>
+</section>
+
+<section id="twist">
+  <div class="head"><h2>Then we measured the pose better</h2>
+  <p>The pose above is estimated from the video, so it has errors. Some test episodes also have motion capture. A simple look-up that never sees a pixel answers with the pressure of the 50 training frames whose pose is closest.</p></div>
+  <div class="seg wide" id="twistMode" role="group" aria-label="Pose reference"></div>
+  <div class="two">
+    <div class="chart"><svg id="twistPlot" role="img" aria-label="Accuracy of the pose look-up, HOPE and TouchAnything"></svg></div>
+    <div class="read" id="twistRead" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="hide">
+  <div class="head"><h2>Hide part of the picture</h2>
+  <p>We paint over part of the input at test time and count how much accuracy each model loses on matched pairs.</p></div>
+  <div class="two flip">
+    <div class="maskimg" id="maskImg"></div>
+    <div><div class="seg col" id="maskBtns" role="group" aria-label="What to hide"></div><div class="chart"><svg id="maskPlot" role="img" aria-label="Change in accuracy for three models"></svg></div><p class="fine">Models never saw painted images in training, so part of each loss may come from the paint itself.</p></div>
+  </div>
+</section>
+
+<section id="use">
+  <div class="head"><h2>Audit your own model</h2>
+  <p>You need three arrays per hand: 3D joints, measured pressure and your prediction. The package needs only numpy.</p></div>
+  <div class="two code">
+    <div class="codebox"><button id="copy" class="btn small">Copy</button><pre id="code">pip install git+<span id="repoUrl"></span>
+
+from touchorpose import Track, audit
+
+tracks = [Track(episode, joints, pressure,
+                scores={"mine": pred, "pose": pose_only_pred})
+          for ...]            # one per hand and episode
+r = audit(tracks, "mine", pose_only="pose")
+
+r["accuracy"]          # share of matched pairs ranked correctly
+r["excess_over_pose"]  # what the model adds to the pose, with its CI</pre></div>
+    <div class="links" id="links"></div>
+  </div>
+  <div class="limits"><h3>What this does not show</h3>
+  <p>Matching the estimated pose does not isolate force: part of what the models add may be pose that the estimator missed. The primary test also failed one validity check we had fixed in advance, so all later comparisons are exploratory. The audit covers two video models on one dataset, with a smaller replication on EgoTactile.</p></div>
+</section>
+</main>
+<footer>
+  <p>Photos: <a href="https://huggingface.co/datasets/zhouzhoujy/EgoTouch">EgoTouch</a> from the <a href="https://github.com/Jianyi2004/TouchAnything">TouchAnything</a> project (MIT License), <a href="https://arxiv.org/abs/2605.13083">Zhou et al., 2026</a>. Audited models: TouchAnything and <a href="https://github.com/subin6/hope">HOPE</a>. Pressure is in the dataset's own units.</p>
+  <p>3D with three.js (MIT). Type: Schibsted Grotesk (OFL).</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>
