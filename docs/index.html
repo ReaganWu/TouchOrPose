@@ -14,7 +14,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="#top">TouchOrPose</a>
-  <nav><a href="#play">Play</a><a href="#pose">Pose</a><a href="#twist">Motion capture</a><a href="#hide">Hide pixels</a><a href="#use">Use it</a><a class="repo" data-link="arxiv" href="#use">arXiv</a><a class="repo" data-link="repo" href="#use">GitHub</a></nav>
+  <nav><a href="#watch">Watch</a><a href="#play">Play</a><a href="#pose">Pose</a><a href="#twist">Motion capture</a><a href="#hide">Hide pixels</a><a href="#use">Use it</a><a class="repo" data-link="arxiv" href="#use">arXiv</a><a class="repo" data-link="repo" href="#use">GitHub</a></nav>
 </header>
 <main id="top">
 <section class="hero">
@@ -30,6 +30,19 @@
     <div class="seg" id="heroSource" role="group" aria-label="Whose pressure to show"></div>
     <p class="note" id="heroNote" aria-live="polite"></p>
   </div>
+</section>
+
+<section id="watch">
+  <div class="head"><h2>Watch the touch</h2>
+  <p>A real test video next to what the pressure glove measured in every frame. Drag the gloves to turn them, or drag along the curve to move through time.</p></div>
+  <div class="seg wide" id="clipSource" role="group" aria-label="Which clip to play"></div>
+  <div class="watch">
+    <video id="clip" muted loop playsinline preload="none" width="640" height="480" aria-label="First-person video of two gloved hands"></video>
+    <div class="stage"><div class="tot" id="clipTot"></div><canvas id="clip3d" tabindex="0" role="img" aria-label="Pressure on the left and right glove, moving with the video"></canvas></div>
+  </div>
+  <div class="track"><button class="btn small" id="clipPlay" type="button">Pause</button><svg id="clipPlot" role="slider" tabindex="0" aria-label="Time in the clip" aria-valuemin="0"></svg></div>
+  <p class="fine">Measured values at 30 frames per second, not a prediction. The bars show the palm side of each glove, seen through the hand, so left and right match the video. Height and colour stop at half of the sensor range.</p>
+  <div class="links" id="viewerLink"></div>
 </section>
 
 <section id="play">
@@ -100,7 +113,7 @@ r["excess_over_pose"]  # what the model adds to the pose, with its CI</pre></div
 </section>
 </main>
 <footer>
-  <p>Photos: <a href="https://huggingface.co/datasets/zhouzhoujy/EgoTouch">EgoTouch</a> from the <a href="https://github.com/Jianyi2004/TouchAnything">TouchAnything</a> project (MIT License), <a href="https://arxiv.org/abs/2605.13083">Zhou et al., 2026</a>. Audited models: TouchAnything and <a href="https://github.com/subin6/hope">HOPE</a>. Pressure is in the dataset's own units.</p>
+  <p>Photos and clips: <a href="https://huggingface.co/datasets/zhouzhoujy/EgoTouch">EgoTouch</a> from the <a href="https://github.com/Jianyi2004/TouchAnything">TouchAnything</a> project (MIT License), <a href="https://arxiv.org/abs/2605.13083">Zhou et al., 2026</a>. Audited models: TouchAnything and <a href="https://github.com/subin6/hope">HOPE</a>. Pressure is in the dataset's own units.</p>
   <p>3D with three.js (MIT). Type: Schibsted Grotesk (OFL).</p>
 </footer>
 <div id="tip" role="status" hidden></div>

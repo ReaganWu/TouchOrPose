@@ -1,5 +1,6 @@
 import D from "./data.js";
 import C from "./config.js";
+import CLIPS from "./clips.js";
 import { makeView } from "./glove.js";
 
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
@@ -35,6 +36,36 @@ function picture(p, k, bare, zoom) {
   s.append(sv("path", { d: p.outline[k], class: "hand", "fill-rule": "evenodd" })); return s;
 }
 const seg = (box, items, on) => { const b = items.map(([id, ...kids]) => el("button", { type: "button", onclick: () => pick(id, true) }, ...kids)); const pick = (id, user) => { items.forEach(([q], i) => b[i].setAttribute("aria-pressed", q === id)); on(id, user); }; box.replaceChildren(...b); return pick; };
+
+/* clips: video, two gloves and the pressure curve share one clock, the video frame */
+if (!C.photos) $("#watch").hidden = true;
+else {
+  const v = $("#clip"), plot = $("#clipPlot"), btn = $("#clipPlay"), view = makeView($("#clip3d"), D.cells, { count: 2, yaw: -0.12, tilt: 0.98, gap: 24, fit: 28, height: 8, aim: 2.4 }), N = 217, W = 1000, H = 120, HC = ["var(--left)", "var(--right)"], buf = {};
+  let c, data, last = -1, held = calm, seen = false, line, dots;
+  const tot = ["Left", "Right"].map((n, h) => { const b = el("b", {}, "0"); $("#clipTot").append(el("div", {}, b, el("span", {}, el("span", { class: "key", style: `background:${HC[h]}` }), n))); return b; });
+  const show = i => {
+    if (i === last || !data) return; last = i; const f = [0, 1].map(h => Float32Array.from(data.subarray((2 * i + h) * N, (2 * i + h + 1) * N), x => x / 255));
+    f.forEach((x, h) => { view.snap(h, x, h === 0); tot[h].textContent = c.total[h][i].toFixed(1); dots[h].setAttribute("cx", x_(i)); dots[h].setAttribute("cy", y_(c.total[h][i])); }); line.setAttribute("x1", x_(i)); line.setAttribute("x2", x_(i)); plot.setAttribute("aria-valuenow", i); plot.setAttribute("aria-valuetext", `${(i / c.fps).toFixed(1)} seconds`);
+  };
+  const x_ = i => i / (c.n - 1) * W, y_ = q => H - 6 - q / c.top * (H - 14), at = t => Math.min(c.n - 1, Math.max(0, Math.floor(t * c.fps + 0.01)));
+  const run = () => { const go = seen && !held && !document.hidden; if (go) v.play().catch(() => { held = true; label(); }); else v.pause(); }, label = () => { btn.textContent = held ? "Play" : "Pause"; };
+  const seek = i => { v.currentTime = (i + 0.5) / c.fps; show(i); };
+  const load = async id => {
+    c = CLIPS.find(q => q.id === id); c.top = Math.max(...c.total.flat()); data = null; last = -1; v.pause(); v.poster = `media/clips/${id}.webp`; v.src = `media/clips/${id}.mp4`;
+    plot.setAttribute("viewBox", `0 0 ${W} ${H}`); plot.setAttribute("preserveAspectRatio", "none"); plot.setAttribute("aria-valuemax", c.n - 1); line = sv("line", { y1: 0, y2: H, class: "now" }); dots = HC.map(q => sv("circle", { r: 0, fill: q }));
+    plot.replaceChildren(...c.total.map((s, h) => sv("path", { d: "M" + s.map((q, i) => `${x_(i).toFixed(1)} ${y_(q).toFixed(1)}`).join("L"), class: "curve", style: `stroke:${HC[h]}` })), line, ...dots);
+    const mine = c; buf[id] ??= fetch(`media/clips/${id}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => new Uint8Array(b)); const d = await buf[id]; if (mine !== c) return; data = d; show(0); run();
+  };
+  const tick = v.requestVideoFrameCallback ? (_, m) => { show(at(m.mediaTime)); v.requestVideoFrameCallback(tick); } : () => { if (!v.paused) show(at(v.currentTime)); requestAnimationFrame(tick); };
+  v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
+  let pick, started = false; pick = seg($("#clipSource"), CLIPS.map(q => [q.id, q.name]), (id, user) => { if (user || started) load(id); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !started) { started = true; pick(CLIPS[0].id); } else if (data) run(); }, { rootMargin: "120px" }).observe($(".watch")); document.addEventListener("visibilitychange", () => data && run());
+  btn.onclick = () => { held = !held; label(); run(); }; v.onclick = btn.onclick; label();
+  const drag = e => { const r = plot.getBoundingClientRect(); seek(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (c.n - 1))); };
+  plot.addEventListener("pointerdown", e => { if (!data) return; plot.setPointerCapture(e.pointerId); held = true; label(); run(); drag(e); plot.onpointermove = drag; }); for (const n of ["pointerup", "pointercancel"]) plot.addEventListener(n, () => { plot.onpointermove = null; });
+  plot.addEventListener("keydown", e => { const d = { ArrowLeft: -3, ArrowRight: 3 }[e.key]; if (d && data) { held = true; label(); run(); seek(Math.min(c.n - 1, Math.max(0, last + d))); e.preventDefault(); } });
+  $("#viewerLink").append(C.viewer ? el("a", { href: C.viewer }, el("b", {}, "Longer recordings"), el("span", {}, "Six test videos of one minute with the measured pressure and the predictions of three models, on Hugging Face")) : el("div", {}, el("b", {}, "Longer recordings", el("i", { class: "soon" }, "Coming soon")), el("span", {}, "Six test videos of one minute with the measured pressure and the predictions of three models, on Hugging Face")));
+}
 
 /* hero */
 {

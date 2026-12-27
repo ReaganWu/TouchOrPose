@@ -10,7 +10,7 @@ Recent models predict the pressure on a hand from egocentric video. A hand that 
 
 **[Project page](https://reaganwu.github.io/TouchOrPose/)** · **arXiv preprint** (coming soon)
 
-The project page is interactive: turn the glove in 3D, play against the models, and hide parts of the image.
+The project page is interactive: watch test videos next to the measured pressure of both gloves in 3D, play against the models, and hide parts of the image.
 
 ## Results
 
@@ -54,6 +54,7 @@ This is a first, partial release. The rest follows.
 | [Interactive website](docs) (local preview: `python -m http.server -d docs`) | available |
 | [Audit package](touchorpose) with an [example](examples/quickstart.py) and [tests](tests) | available |
 | [Main results](results/main_results.json) with intervals | available |
+| Online viewer with six one-minute recordings and the predictions of three models | coming soon |
 | Training, masking and scoring code for all models | coming soon |
 | List of matched pairs | coming soon |
 | Protocol with deviations and failed predictions, all result files | coming soon |

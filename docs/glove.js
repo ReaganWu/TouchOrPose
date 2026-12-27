@@ -32,6 +32,7 @@ class Hand {
     this.from = new Float32Array(this.n); this.now = new Float32Array(this.n); this.to = new Float32Array(this.n); this.t = 1; this.obj = new T.Object3D(); this.col = new T.Color(); this.write();
   }
   set(values, right) { this.from.set(this.now); this.to.set(values); this.t = calm ? 1 : 0; this.bars.parent.scale.x = right ? -1 : 1; if (calm) { this.now.set(this.to); this.write(); } }
+  snap(values, right) { this.now.set(values); this.to.set(values); this.t = 1; this.bars.parent.scale.x = right ? -1 : 1; this.write(); }      // no easing: one call per video frame
   step(dt) {
     if (this.t >= 1) return false; this.t = Math.min(1, this.t + dt / 0.95);
     for (let k = 0; k < this.n; k++) { const s = Math.min(Math.max(this.t * 1.5 - this.pos[k].order * 0.5, 0), 1), e = 1 - (1 - s) ** 4; this.now[k] = this.from[k] + (this.to[k] - this.from[k]) * e; }
@@ -60,6 +61,7 @@ export class GloveView {
     requestAnimationFrame(t => this.loop(t));
   }
   set(i, values, right = false) { this.hands[i].set(values, right); this.dirty = true; }
+  snap(i, values, right = false) { this.hands[i].snap(values, right); this.dirty = true; }
   loop(t) {
     requestAnimationFrame(q => this.loop(q)); const dt = Math.min((t - this.last) / 1000, 0.05); this.last = t; if (!this.visible) return;
     let move = this.dirty; for (const h of this.hands) move = h.step(dt) || move; if (this.sway && !calm) move = true; if (move) this.draw(t);
@@ -77,6 +79,7 @@ export class GloveView {
 export class FlatView {
   constructor(canvas, cells, { count = 1 } = {}) { this.c = canvas; this.cells = cells; this.v = Array(count).fill(null); new ResizeObserver(() => this.draw()).observe(canvas); }
   set(i, values, right = false) { this.v[i] = [values, right]; this.draw(); }
+  snap(i, values, right) { this.set(i, values, right); }
   draw() {
     const w = this.c.width = this.c.clientWidth * 2, h = this.c.height = this.c.clientHeight * 2, g = this.c.getContext("2d"), n = this.v.length, s = Math.min(w / n, h) / 27; g.clearRect(0, 0, w, h);
     this.v.forEach((q, i) => q && this.cells.forEach(([v, u], k) => { const [x, y] = place(u, v, u <= 3 && v < 12.5); g.fillStyle = "#" + heat(q[0][k]).getHexString(); g.fillRect((i + 0.5) * w / n + ((q[1] ? -x : x) - 0.4) * s, h / 2 + (y - 0.5) * s, s * 0.8, s); }));

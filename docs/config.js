@@ -2,6 +2,7 @@
 export default {
   repo: "https://github.com/ReaganWu/TouchOrPose",
   arxiv: "",               // e.g. "https://arxiv.org/abs/2701.01234"
+  viewer: "",              // Hugging Face Space with the longer recordings, once it is public
   authors: "Zhuoyu Wu, Wenhui Ou, Yixing Zhang, Dongjun Wu, Xuhong Qiu, Jiachi Zhang, Pei-Sze Tan, Mingze Sun, Yu Sen To, Wenqi Fang, Dong Liu, Chuan Qin, Heshan Li",             // "First Author, Second Author, ..."
   full: false,             // true once the pipeline, the pair list and the protocol are public
   photos: true,            // false: show hand outlines only, no EgoTouch frames

@@ -5,6 +5,7 @@ The MIT License of this repository covers our own code. The items below belong t
 | Item | Where | Terms |
 |---|---|---|
 | Video frames from EgoTouch (Zhou et al., 2026, arXiv:2605.13083) | `docs/media/` | The [TouchAnything](https://github.com/Jianyi2004/TouchAnything) project that releases EgoTouch is under the MIT License. The dataset page itself states no license (checked 27 December 2026). If you own this material and want a frame removed, open an issue. |
+| Two video clips of 7.5 seconds from EgoTouch, with the measured glove pressure of each frame | `docs/media/clips/`, `docs/clips.js` | as above |
 | Measured glove pressure of 13 frame pairs from EgoTouch | `docs/data.js` | as above |
 | three.js | `docs/vendor/three.module.min.js` | MIT |
 | Schibsted Grotesk | `docs/vendor/*.woff2` | SIL Open Font License 1.1 |
