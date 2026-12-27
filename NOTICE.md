@@ -8,6 +8,7 @@ The MIT License of this repository covers our own code. The items below belong t
 | Two video clips of 7.5 seconds from EgoTouch, with the measured glove pressure of each frame | `docs/media/clips/`, `docs/clips.js` | as above |
 | Measured glove pressure of 13 frame pairs from EgoTouch | `docs/data.js` | as above |
 | three.js | `docs/vendor/three.module.min.js` | MIT |
+| Hugging Face logo | `docs/media/huggingface.png` | Trademark of Hugging Face, used only to mark the link to the demo |
 | Schibsted Grotesk | `docs/vendor/*.woff2` | SIL Open Font License 1.1 |
 
 Not included: the audited models [HOPE](https://github.com/subin6/hope) (code and checkpoint CC BY-NC 4.0) and TouchAnything (MIT), and the datasets EgoTouch and EgoTactile (CC BY-NC 4.0). Please get them from their owners.
