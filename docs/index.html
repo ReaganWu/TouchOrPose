@@ -93,19 +93,20 @@
 
 <section id="use">
   <div class="head"><h2>Audit your own model</h2>
-  <p>You need three arrays per hand: 3D joints, measured pressure and your prediction. The package needs only numpy.</p></div>
+  <p>Your model needs no hand pose. Bring its predictions on EgoTouch: the pairs and the pose-only reference come with the package. The same audit also runs on your own data.</p></div>
   <div class="two code">
     <div class="codebox"><button id="copy" class="btn small">Copy</button><pre id="code">pip install git+<span id="repoUrl"></span>
 
-from touchorpose import Track, audit
+from touchorpose import egotouch
 
-tracks = [Track(episode, joints, pressure,
-                scores={"mine": pred, "pose": pose_only_pred})
-          for ...]            # one per hand and episode
-r = audit(tracks, "mine", pose_only="pose")
+# total pressure your model predicts for
+# video frames 0, 10, 20, ... of each hand
+pred = {(episode, hand): my_total_pressure
+        for episode, hand in egotouch.tracks()}
+r = egotouch.score(pred)
 
-r["accuracy"]          # share of matched pairs ranked correctly
-r["excess_over_pose"]  # what the model adds to the pose, with its CI</pre></div>
+r["accuracy"]          # share of the 99,374 pairs ranked correctly
+r["excess_over_pose"]  # what your model adds to hand pose, with its CI</pre></div>
     <div class="links" id="links"></div>
   </div>
   <div class="limits"><h3>What this does not show</h3>

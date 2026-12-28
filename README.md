@@ -27,7 +27,23 @@ EgoTouch test set with 99,374 matched pairs. Accuracy is averaged over the 128 e
 
 **Overlap scores start high.** One constant map per hand reaches a volumetric IoU of 0.277. The best model reaches 0.423.
 
-## Audit your own model
+## Test your model on EgoTouch
+
+**Your model does not need hand pose.** The pose-only reference is part of the package, so you only bring your own predictions: the total pressure of each hand at every 10th video frame (0, 10, 20, ...).
+
+```python
+from touchorpose import egotouch
+
+pred = {(episode, hand): my_total_pressure for episode, hand in egotouch.tracks()}   # (T,) or (seeds, T)
+r = egotouch.score(pred)
+r["accuracy"], r["excess_over_pose"]      # each: mean and 95% interval
+```
+
+`excess_over_pose` is the number to report: what your model ranks better than hand pose alone. If you also retrain your model without images, pass those predictions as `no_images=` to see what the images add. The videos come from [EgoTouch](https://github.com/Jianyi2004/TouchAnything); episode names are those of the dataset.
+
+The files are [`egotouch_pairs.csv.gz`](touchorpose/data/egotouch_pairs.csv.gz) (episode, hand, two video frames at 30 fps, pose distance in palm lengths, and which frame has more measured pressure) and [`egotouch_pose_only.npz`](touchorpose/data/egotouch_pose_only.npz) (three seeds, one value per 10th frame).
+
+## Audit on your own data
 
 ```bash
 pip install git+https://github.com/ReaganWu/TouchOrPose
@@ -56,9 +72,9 @@ This is a first, partial release. The rest follows.
 | [Main results](results/main_results.json) with intervals | available |
 | [Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo): six one-minute recordings, the measured pressure and the predictions of three models | available |
 | Training, masking and scoring code for all models | coming soon |
-| List of matched pairs | coming soon |
+| [List of 99,374 matched pairs and pose-only scores](touchorpose/data) with a [one-call test](touchorpose/egotouch.py) | available |
 | Protocol with deviations and failed predictions, all result files | coming soon |
-| Stored predictions for the full test set | coming soon |
+| Stored predictions of the other models for the full test set | coming soon |
 
 We do not redistribute datasets or third-party weights. They must come from their owners.
 

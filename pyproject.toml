@@ -16,3 +16,6 @@ test = ["pytest"]
 
 [tool.setuptools]
 packages = ["touchorpose"]
+
+[tool.setuptools.package-data]
+touchorpose = ["data/*"]
