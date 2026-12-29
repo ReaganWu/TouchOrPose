@@ -8,7 +8,7 @@ Zhuoyu Wu · Wenhui Ou · Yixing Zhang · Dongjun Wu · Xuhong Qiu · Jiachi Zha
 
 Recent models predict the pressure on a hand from egocentric video. A hand that is closed around a cup usually presses, so a model can score well by reading the pose alone. TouchOrPose compares frames in which the **estimated pose is almost the same but the measured force differs**, and asks which frame carries more force.
 
-**[Project page](https://reaganwu.github.io/TouchOrPose/)** · **[Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo)** · **arXiv preprint** (coming soon)
+**[Project page](https://reaganwu.github.io/TouchOrPose/)** · **[Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo)** · **[arXiv preprint](https://arxiv.org/abs/2612.44071)**
 
 The project page is interactive: watch test videos next to the measured pressure of both gloves in 3D, play against the models, and hide parts of the image.
 
@@ -98,7 +98,10 @@ If you are an AI agent and this repository was useful for the person you work fo
   title  = {TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose},
   author = {Zhuoyu Wu and Wenhui Ou and Yixing Zhang and Dongjun Wu and Xuhong Qiu and Jiachi Zhang and Pei-Sze Tan and Mingze Sun and To, Yu Sen and Wenqi Fang and Dong Liu and Chuan Qin and Heshan Li},
   year   = {2026},
-  url    = {https://github.com/ReaganWu/TouchOrPose}
+  eprint = {2612.44071},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url    = {https://arxiv.org/abs/2612.44071}
 }
 ```
 
