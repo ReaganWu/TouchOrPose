@@ -7,7 +7,8 @@
 <a href="https://arxiv.org/abs/2612.44071"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.44071-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white"></a>
 <a href="https://reaganwu.github.io/TouchOrPose/"><img alt="Interactive project page" src="https://img.shields.io/badge/Project%20page-Interactive-5B2A86?style=for-the-badge"></a>
 <a href="https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo"><img alt="Live demo on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Four%20gloves-FFB000?style=for-the-badge"></a>
-<a href="#test-your-model-on-egotouch"><img alt="Test your model on EgoTouch" src="https://img.shields.io/badge/Benchmark-99%2C374%20pairs-1F6FEB?style=for-the-badge"></a>
+<a href="https://huggingface.co/spaces/ReaganWZY/TouchOrPose-leaderboard"><img alt="Leaderboard on Hugging Face" src="https://img.shields.io/badge/%F0%9F%8F%86%20Leaderboard-Score%20your%20model-8E44AD?style=for-the-badge"></a>
+<a href="https://huggingface.co/datasets/ReaganWZY/TouchOrPose"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-99%2C374%20pairs-1F6FEB?style=for-the-badge"></a>
 
 <b><a href="https://github.com/ReaganWu">Zhuoyu&nbsp;Wu</a></b><sup>1,†</sup> &emsp; <b>Wenhui&nbsp;Ou</b><sup>2</sup> &emsp; <b>Yixing&nbsp;Zhang</b><sup>3</sup> &emsp; <b>Dongjun&nbsp;Wu</b><sup>2</sup> &emsp; <b>Xuhong&nbsp;Qiu</b><sup>4</sup><br>
 <b>Jiachi&nbsp;Zhang</b><sup>5</sup> &emsp; <b>Pei&#8209;Sze&nbsp;Tan</b><sup>1,6</sup> &emsp; <b>Mingze&nbsp;Sun</b><sup>1</sup> &emsp; <b>Yu&nbsp;Sen&nbsp;To</b><sup>2</sup><br>
@@ -60,6 +61,8 @@ EgoTouch test set with 99,374 matched pairs. Accuracy is averaged over the 128 e
 > [!TIP]
 > **Your model does not need hand pose.** The pose-only reference is part of the package, so you only bring your own predictions: the total pressure of each hand at every 10th video frame (0, 10, 20, ...).
 
+**No code needed:** drop a CSV of your predictions on the [leaderboard](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-leaderboard) and it is scored in your browser. In Python:
+
 ```bash
 pip install git+https://github.com/ReaganWu/TouchOrPose
 ```
@@ -100,6 +103,8 @@ This is a first, partial release. The rest follows.
 | [Audit package](touchorpose) with an [example](examples/quickstart.py) and [tests](tests) | ✅ available |
 | [Main results](results/main_results.json) with intervals | ✅ available |
 | [Live demo](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-demo): six one-minute recordings, the measured pressure and the predictions of three models | ✅ available |
+| [Leaderboard](https://huggingface.co/spaces/ReaganWZY/TouchOrPose-leaderboard) that scores your predictions in the browser | ✅ available |
+| [Dataset on Hugging Face](https://huggingface.co/datasets/ReaganWZY/TouchOrPose): the same pairs and scores for `load_dataset` | ✅ available |
 | [List of 99,374 matched pairs and pose-only scores](touchorpose/data) with a [one-call test](touchorpose/egotouch.py) | ✅ available |
 | Training, masking and scoring code for all models | 🕒 coming soon |
 | Protocol with deviations and failed predictions, all result files | 🕒 coming soon |

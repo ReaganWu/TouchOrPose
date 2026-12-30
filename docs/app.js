@@ -16,8 +16,10 @@ for (const a of document.querySelectorAll("[data-link]")) { const u = C[a.datase
 if (C.authors) { $("#authors").textContent = C.authors; $("#authors").hidden = false; }
 $("#repoUrl").textContent = C.repo;
 const sub = (p, b, s, ready = true) => C.repo && ready ? el("a", { href: C.repo + p }, el("b", {}, b), el("span", {}, s)) : el("div", {}, el("b", {}, b, ready ? null : el("i", { class: "soon" }, "Coming soon")), el("span", {}, s));
+if (C.board) $("#links").append(el("a", { href: C.board }, el("b", {}, "Leaderboard"), el("span", {}, "Drop in a CSV of your predictions and see where your model stands")));
+if (C.dataset) $("#links").append(el("a", { href: C.dataset }, el("b", {}, "Dataset on Hugging Face"), el("span", {}, "The 99,374 pairs and the pose-only scores for load_dataset")));
 $("#links").append(sub("/tree/main/touchorpose", "The audit package", "Matching, accuracy, intervals, pose look-up"), sub("/tree/main/results", "Main results", "The numbers behind the charts on this page"),
-  sub("/blob/main/pipeline/REPRODUCE.md", "The full pipeline", "Training, hiding pixels and scoring of every model", C.full), sub("/tree/main/touchorpose/data", "Pair list and pose-only scores", "99,374 matched pairs and the reference to beat: test your model with one call"), sub("/tree/main/pipeline/docs", "Protocol", "The rules and the predictions that failed", C.full));
+  sub("/blob/main/pipeline/REPRODUCE.md", "The full pipeline", "Training, hiding pixels and scoring of every model", C.full), sub("/tree/main/pipeline/docs", "Protocol", "The rules and the predictions that failed", C.full));
 $("#copy").onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($("#code").textContent); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; } setTimeout(() => { b.textContent = "Copy"; }, 1500); };
 
 /* tooltip */
